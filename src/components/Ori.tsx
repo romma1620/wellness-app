@@ -1,12 +1,21 @@
+"use client";
+
+import { useSnowPref, useSnowSeason } from "@/components/Snowfall";
 import { oriSrc, type OriPose } from "@/lib/mascot";
 import { cn } from "@/lib/utils";
 
-/** Маскот Орі. Декоративний: усе, що він «каже», дублюється текстом поруч. */
+/**
+ * Маскот Орі. Декоративний: усе, що він «каже», дублюється текстом поруч.
+ * Коли сніг увімкнено і надворі зима — у зимовому одязі. «Зменшити рух»
+ * тут не враховуємо: одяг не анімація.
+ */
 export function Ori({ pose, size, className }: { pose: OriPose; size: number; className?: string }) {
+  const [snow] = useSnowPref();
+  const season = useSnowSeason();
   return (
     // eslint-disable-next-line @next/next/no-img-element -- статичний SVG, оптимізація не потрібна
     <img
-      src={oriSrc(pose)}
+      src={oriSrc(pose, snow && season)}
       alt=""
       aria-hidden
       width={size}
