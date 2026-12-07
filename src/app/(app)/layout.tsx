@@ -1,5 +1,6 @@
 import { AppHeader } from "@/components/AppHeader";
 import { QueryProvider } from "@/components/QueryProvider";
+import { Snowfall } from "@/components/Snowfall";
 import { TabBar } from "@/components/TabBar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { UserProvider } from "@/components/UserProvider";
@@ -44,6 +45,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </div>
             <TabBar />
           </div>
+          <Snowfall />
         </ThemeProvider>
       </QueryProvider>
     </UserProvider>

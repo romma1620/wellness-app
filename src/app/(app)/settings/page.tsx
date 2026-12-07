@@ -2,6 +2,7 @@
 
 import { useTheme } from "@/components/ThemeProvider";
 import { ExportSheet } from "@/components/ExportSheet";
+import { useReducedMotion, useSnowPref, useSnowSeason } from "@/components/Snowfall";
 import { Icon, type IconName } from "@/components/icons";
 import {
   Button,
@@ -14,6 +15,7 @@ import {
   SectionLabel,
   Segmented,
   Spinner,
+  Toggle,
 } from "@/components/ui";
 import { useProfile } from "@/lib/queries";
 import { createClient } from "@/lib/supabase/client";
@@ -38,6 +40,9 @@ export default function SettingsPage() {
   const queryClient = useQueryClient();
   const router = useRouter();
   const { theme, setTheme, mode, setMode, error: themeError } = useTheme();
+  const [snowOn, setSnowOn] = useSnowPref();
+  const snowSeason = useSnowSeason();
+  const reducedMotion = useReducedMotion();
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState("");
@@ -280,6 +285,27 @@ export default function SettingsPage() {
             «Система» повторює налаштування пристрою
           </p>
         </div>
+        {/* Перемикач видно лише взимку: решту року він нічого б не робив. */}
+        {snowSeason && (
+          <div className="mt-[18px] flex items-center gap-3">
+            <div className="flex flex-col gap-[1px]">
+              <span className="text-[14px] font-semibold">Сніг</span>
+              <span className="text-[11.5px] font-normal text-muted">
+                {reducedMotion
+                  ? "Не показується: на пристрої ввімкнено «Зменшити рух»"
+                  : "Падає з грудня до кінця лютого"}
+              </span>
+            </div>
+            <span className="ml-auto flex">
+              <Toggle
+                label="Сніг"
+                checked={snowOn && !reducedMotion}
+                onChange={setSnowOn}
+                disabled={reducedMotion}
+              />
+            </span>
+          </div>
+        )}
       </Card>
 
       {/* Експорт */}
