@@ -433,7 +433,7 @@ export function WorkoutSessionEditor({ workoutId }: { workoutId: string | null }
         <button
           type="button"
           onClick={() => setDraft((d) => ({ ...d, exercises: [...d.exercises, newDraftExercise()] }))}
-          className="flex w-full items-center justify-center gap-2 rounded-xl2 border border-dashed border-line py-4 text-[14px] font-semibold text-accent transition active:scale-[.99]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl2 border border-dashed border-line bg-bg py-4 text-[14px] font-semibold text-accent transition active:scale-[.99]"
         >
           <Icon name="plus" size={14} strokeWidth={2.2} />
           Додати вправу
@@ -441,7 +441,7 @@ export function WorkoutSessionEditor({ workoutId }: { workoutId: string | null }
         <button
           type="button"
           onClick={() => setPasteOpen(true)}
-          className="flex w-full items-center justify-center gap-2 rounded-xl2 border border-dashed border-line py-4 text-[14px] font-semibold text-accent transition active:scale-[.99]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl2 border border-dashed border-line bg-bg py-4 text-[14px] font-semibold text-accent transition active:scale-[.99]"
         >
           <Icon name="file" size={14} strokeWidth={2} />
           Вставити текстом
@@ -464,7 +464,7 @@ export function WorkoutSessionEditor({ workoutId }: { workoutId: string | null }
       </Button>
 
       {workoutId && (
-        <Button type="button" variant="danger" onClick={onDelete}>
+        <Button type="button" variant="danger" className="!bg-bg" onClick={onDelete}>
           <Icon name="trash" size={14} strokeWidth={1.8} />
           Видалити тренування
         </Button>

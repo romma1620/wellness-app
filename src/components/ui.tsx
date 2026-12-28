@@ -594,7 +594,7 @@ export function EmptyState({
 // ----------------------- Error banner -----------------------
 export function ErrorBanner({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-[13px] border border-neg/35 bg-neg/10 px-4 py-3 text-[13px] font-semibold text-neg">
+    <div className="rounded-[13px] border border-neg/35 bg-[color:color-mix(in_oklab,var(--neg)_10%,var(--surface))] px-4 py-3 text-[13px] font-semibold text-neg">
       {children}
     </div>
   );
