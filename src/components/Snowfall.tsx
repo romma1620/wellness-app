@@ -82,8 +82,8 @@ export function useSnowSeason(): boolean {
 }
 
 /**
- * Сніг поверх застосунку. Малюється, лише коли зараз зима, користувач
- * його не вимкнув і в системі не ввімкнено «Зменшити рух».
+ * Сніг на фоні застосунку, позаду вмісту. Малюється, лише коли зараз зима,
+ * користувач його не вимкнув і в системі не ввімкнено «Зменшити рух».
  */
 export function Snowfall() {
   const [on] = useSnowPref();
@@ -194,12 +194,13 @@ function SnowCanvas() {
     };
   }, []);
 
-  // z-30: над вмістом, але під таб-баром (z-40) і шторками (z-50).
+  // -z-10: над фоном сторінки, але під усім вмістом. Працює лише всередині
+  // обгортки з `isolate` (див. layout): без неї сніг сховався б за її фоном.
   return (
     <canvas
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-30"
+      className="pointer-events-none fixed left-0 top-0 -z-10"
     />
   );
 }

@@ -153,16 +153,23 @@ export function WeekStrip({ date, onSelect }: { date: string; onSelect: (iso: st
                     selected
                       ? "bg-accent text-on-accent"
                       : future
-                        ? "bg-field text-muted opacity-55"
+                        ? "bg-[color:color-mix(in_oklab,var(--surface)_55%,var(--bg))] text-muted"
                         : "bg-surface text-ink",
                   )}
                 >
-                  <span className="text-[10px] font-medium uppercase tracking-[.05em] opacity-75">
+                  <span
+                    className={cn(
+                      "text-[10px] font-medium uppercase tracking-[.05em]",
+                      future ? "opacity-40" : "opacity-75",
+                    )}
+                  >
                     {weekdayHead(parseISODate(d).getDay())}
                   </span>
                   <span
                     className={cn(
                       "text-[14px] font-semibold",
+                      // Приглушуємо текст, а не всю кнопку: крізь неї видно було б сніг.
+                      future && "opacity-55",
                       !selected && d === today && "text-accent",
                     )}
                   >

@@ -347,7 +347,7 @@ export default function SettingsPage() {
       />
 
       {/* Логаут */}
-      <Button type="button" variant="danger" onClick={logout}>
+      <Button type="button" variant="danger" className="!bg-bg" onClick={logout}>
         <Icon name="logout" size={15} strokeWidth={1.8} />
         Вийти з акаунта
       </Button>

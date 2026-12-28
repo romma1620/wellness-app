@@ -38,14 +38,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <UserProvider uid={user.id}>
       <QueryProvider>
         <ThemeProvider initialTheme={theme}>
-          <div className="mx-auto min-h-dvh max-w-app bg-bg">
+          {/* isolate: сніг (-z-10) лягає між фоном обгортки і вмістом. */}
+          <div className="isolate mx-auto min-h-dvh max-w-app bg-bg">
+            <Snowfall />
             <div className="flex flex-col gap-[14px] px-[18px] pb-[130px] pt-[14px]">
               <AppHeader />
               <main>{children}</main>
             </div>
             <TabBar />
           </div>
-          <Snowfall />
         </ThemeProvider>
       </QueryProvider>
     </UserProvider>

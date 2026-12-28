@@ -209,7 +209,7 @@ export function DishCalculator() {
         </p>
       )}
 
-      <Button type="button" variant="outline" onClick={reset}>
+      <Button type="button" variant="outline" className="!bg-surface" onClick={reset}>
         <Icon name="trash" size={15} strokeWidth={1.8} />
         Очистити
       </Button>

@@ -78,7 +78,7 @@ export function WorkoutList({
       {remaining > 0 && (
         <Button
           variant="outline"
-          className="border-transparent"
+          className="border-transparent !bg-surface"
           loading={loadingMore}
           onClick={onLoadMore}
         >
